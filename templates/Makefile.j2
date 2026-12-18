@@ -12,7 +12,7 @@ deploy:
 
 setup:
 	@echo "COPY PLAYBOOK >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-	scp -r ./HPC-Cluster/ root@{{ master }}.{{ site }}.grid5000.fr:/root/HPC-Cluster
+	scp -r ./HPC-Cluster/ root@{{ master }}.{{ site }}.grid5000.fr:/root/
 	@echo "SSH KEY >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
 	scp ~/.ssh/id_rsa ~/.ssh/id_rsa.pub root@{{ master }}.{{ site }}.grid5000.fr:~/.ssh/
 
@@ -29,3 +29,9 @@ setup:
 master:
 	@echo "SSH MASTER >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
 	ssh root@{{ master }}.{{ site }}.grid5000.fr
+
+cp:
+	scp -r ./HPC-Cluster/ root@{{ master }}.{{ site }}.grid5000.fr:/root/
+	scp -r ./HPCkube/ root@{{ master }}.{{ site }}.grid5000.fr:/mnt/softs
+	scp -r ./HPCkubelet/ root@{{ master }}.{{ site }}.grid5000.fr:/mnt/softs
+	# scp -r ./* root@{{ master }}.{{ site }}.grid5000.fr:/root/

@@ -5,8 +5,8 @@ from jinja2 import Template
 from utils import *
 
 hosts = defaultdict(list)
-PATH = "/home/imarhesri/HPC-Cluster/inventories/"
-MAKEFILE_PATH = "/home/imarhesri/Makefile"
+PATH = "../HPC-Cluster/inventories/"
+MAKEFILE_PATH = "../Makefile"
 # PATH = "./test/"
 
 def parse_host(host):
@@ -47,7 +47,7 @@ def	create_host_file(all):
 
 	write_in_file(f"{PATH}/hosts.yml", output)
 
-def	create_group_vars(site, master, ip):
+def	create_group_vars(site, master, ip, cluster):
 	template = Template(open("./templates/all.yml.j2").read())
 
 	network = ipaddress.ip_network(f"{ip}/20", strict=False)
@@ -57,7 +57,8 @@ def	create_group_vars(site, master, ip):
 		network=network,
 		gateway=gateway,
 		site=site,
-		master_ip=ip
+		master_ip=ip,
+		cluster=cluster
 	)
 
 	write_in_file(f"{PATH}/group_vars/all.yml", output)
@@ -108,7 +109,7 @@ def	get_host_ip(site):
 
 	create_host_var("nfs", ip)
 	create_host_file(all)
-	create_group_vars(site, f"{host}-{index}", ip)
+	create_group_vars(site, f"{host}-{index}", ip, host)
 	create_makefile(f"{host}-{index}", site)
 	
 def	print_usage():
